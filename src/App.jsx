@@ -12,7 +12,7 @@ import WatchlistPage from './pages/WatchlistPage';
 
 export default function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={import.meta.env.BASE_URL}>
       <WatchlistProvider>
         <RecentlyExploredProvider>
           <ScrollToTop />

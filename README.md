@@ -119,9 +119,17 @@ VITE_OMDB_API_KEY=your_omdb_api_key_here
 | `npm run build` | Build the production bundle into `dist/` |
 | `npm run preview` | Preview the production build locally |
 
+## Deploying to GitHub Pages (GitHub Actions)
+
+This repository includes [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) to build and deploy CineScope automatically on every push to `main`:
+
+1. Go to your repository **Settings → Secrets and variables → Actions** and add a repository secret named `VITE_OMDB_API_KEY` with your OMDb API key.
+2. Go to **Settings → Pages** and set **Source** to **GitHub Actions**.
+3. Push to `main` (or run the workflow manually from the **Actions** tab).
+
 ## Deploying to Vercel
 
-This repository includes [`vercel.json`](vercel.json) with SPA rewrite rules so direct navigation or page refreshes on routes like `/discover`, `/watchlist`, and `/movie/tt0372784` resolve cleanly without 404 errors.
+This repository also includes [`vercel.json`](vercel.json) with SPA rewrite rules so direct navigation or page refreshes on routes like `/discover`, `/watchlist`, and `/movie/tt0372784` resolve cleanly without 404 errors.
 
 1. Push your repository to GitHub, GitLab, or Bitbucket.
 2. Import the project in [Vercel](https://vercel.com/).
