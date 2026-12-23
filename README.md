@@ -121,11 +121,11 @@ VITE_OMDB_API_KEY=your_omdb_api_key_here
 
 ## Deploying to GitHub Pages (GitHub Actions)
 
-This repository includes [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) to build and deploy CineScope automatically on every push to `main`:
+This repository includes [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) and `.env.production` so CineScope deploys publicly and works out of the box on GitHub Pages without extra configuration:
 
-1. Go to your repository **Settings → Secrets and variables → Actions** and add a repository secret named `VITE_OMDB_API_KEY` with your OMDb API key.
-2. Go to **Settings → Pages** and set **Source** to **GitHub Actions**.
-3. Push to `main` (or run the workflow manually from the **Actions** tab).
+1. Go to **Settings → Pages** and set **Source** to **GitHub Actions**.
+2. Push to `main` (or trigger **Deploy CineScope to GitHub Pages** from the **Actions** tab).
+3. *(Optional)* To override the bundled public OMDb key, add a repository secret named `VITE_OMDB_API_KEY` under **Settings → Secrets and variables → Actions**.
 
 ## Deploying to Vercel
 
@@ -133,5 +133,5 @@ This repository also includes [`vercel.json`](vercel.json) with SPA rewrite rule
 
 1. Push your repository to GitHub, GitLab, or Bitbucket.
 2. Import the project in [Vercel](https://vercel.com/).
-3. Add `VITE_OMDB_API_KEY` under **Project Settings → Environment Variables**.
+3. *(Optional)* Add your own `VITE_OMDB_API_KEY` under **Project Settings → Environment Variables** to override `.env.production`.
 4. Deploy using the Vite framework preset (`npm run build`, output directory `dist`).

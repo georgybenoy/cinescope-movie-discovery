@@ -32,9 +32,13 @@ jobs:
 
       - name: Build production bundle
         env:
-          VITE_OMDB_API_KEY: ${{ secrets.VITE_OMDB_API_KEY }}
+          SECRET_OMDB_KEY: ${{ secrets.VITE_OMDB_API_KEY }}
           VITE_BASE_PATH: /${{ github.event.repository.name }}/
-        run: npm run build
+        run: |
+          if [ -n "$SECRET_OMDB_KEY" ]; then
+            export VITE_OMDB_API_KEY="$SECRET_OMDB_KEY"
+          fi
+          npm run build
 
       - name: Create SPA 404 fallback for client-side routes
         run: cp dist/index.html dist/404.html
